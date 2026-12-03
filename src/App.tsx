@@ -11,14 +11,9 @@ const PRICE: Record<Service, number> = { wash: 2, iron: 1, dry: 5 }; // per item
 const KEY = "nadeef.orders.v1";
 const today = () => new Date().toISOString().slice(0, 10);
 
-const DEMO: Order[] = [
-  { id: "N-001", name: "Demo Customer A", phone: "00000000", service: "wash", qty: 6, note: "DEMO CONTENT", status: "cleaning", due: today(), total: 12 },
-  { id: "N-002", name: "Demo Customer B", phone: "00000001", service: "dry", qty: 2, note: "DEMO CONTENT: wool coat", status: "ready", due: today(), total: 10 },
-];
-
 function load(): Order[] {
   try { const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw) as Order[]; } catch { /* storage unavailable */ }
-  return DEMO;
+  return [];
 }
 
 export default function App() {
@@ -57,7 +52,6 @@ export default function App() {
         ))}
       </nav>
       <main id="main">
-        <p className="notice">{t.demo}</p>
         {view === "board" && (
           <>
             <section className="stats">
@@ -65,7 +59,9 @@ export default function App() {
               <div><b>{overdue.length}</b><span>{t.overdue}</span></div>
               <div><b>{t.cur}{revenue}</b><span>{t.revenue}</span></div>
             </section>
-            {orders.length === 0 && <p>{t.empty}</p>}
+            {orders.length === 0 && (
+              <div className="empty"><p>{t.empty}</p><button onClick={() => setView("new")}>{t.add}</button></div>
+            )}
             <ul className="cards">
               {orders.map(o => (
                 <li key={o.id} className="card">
@@ -82,6 +78,7 @@ export default function App() {
         {view === "new" && <NewOrder t={t} onSave={addOrder} />}
         {view === "track" && <Track t={t} orders={orders} />}
       </main>
+      <footer className="foot">{t.footer}</footer>
     </>
   );
 }
