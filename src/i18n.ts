@@ -4,7 +4,7 @@ const en = {
   qty: "Items", note: "Notes (stains, fabric)", due: "Promised date", save: "Save order", total: "Total",
   received: "Received", cleaning: "Cleaning", ready: "Ready", picked: "Picked up", next: "Move to next stage",
   orderNo: "Order number", find: "Find", notFound: "No order with that number.",
-  overdue: "Overdue", empty: "No orders yet. Create your first order.", required: "Please fill in name, phone and date.",
+  open: "Open orders", revenue: "Picked-up revenue", overdue: "Overdue", empty: "No orders yet. Create your first order.", required: "Please fill in name, phone and date.",
   wa: "Share on WhatsApp", lang: "العربية", cur: "$", due2: "Due", footer: "© Nadeef. Laundry order management.",
 };
 export type Dict = typeof en;
@@ -14,7 +14,7 @@ const ar: Dict = {
   qty: "عدد القطع", note: "ملاحظات (بقع، قماش)", due: "موعد التسليم", save: "حفظ الطلب", total: "المجموع",
   received: "تم الاستلام", cleaning: "قيد التنظيف", ready: "جاهز", picked: "تم التسليم", next: "الانتقال للمرحلة التالية",
   orderNo: "رقم الطلب", find: "بحث", notFound: "لا يوجد طلب بهذا الرقم.",
-  overdue: "متأخرة", empty: "لا توجد طلبات بعد. أنشئ أول طلب.", required: "يرجى تعبئة الاسم والهاتف والتاريخ.",
+  open: "طلبات مفتوحة", revenue: "إيراد الطلبات المسلّمة", overdue: "متأخرة", empty: "لا توجد طلبات بعد. أنشئ أول طلب.", required: "يرجى تعبئة الاسم والهاتف والتاريخ.",
   wa: "مشاركة عبر واتساب", lang: "English", cur: "$", due2: "الموعد", footer: "© نظيف. إدارة طلبات المغسلة.",
 };
 export type Lang = "ar" | "en";

@@ -7,7 +7,7 @@ type Order = { id: string; name: string; phone: string; service: Service; qty: n
 
 const FLOW: Status[] = ["received", "cleaning", "ready", "picked"];
 const ICON: Record<Status, string> = { received: "📥", cleaning: "🧺", ready: "✅", picked: "🏁" };
-const PRICE: Record<Service, number> = { wash: 2, iron: 1, dry: 5 }; // per item, demo prices
+const PRICE: Record<Service, number> = { wash: 2, iron: 1, dry: 5 }; // per item, edit to match your price list
 const KEY = "nadeef.orders.v1";
 const today = () => new Date().toISOString().slice(0, 10);
 
