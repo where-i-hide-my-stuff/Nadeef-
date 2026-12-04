@@ -34,12 +34,24 @@ npm run build    # production build in dist/
 
 Staff can create, edit, cancel and advance orders. Only owners can change prices and roles (enforced by the database, not just the screen). Orders are cancelled, never deleted, so the history stays complete.
 
+## Project structure
+
+```
+src/
+  app/        composes features: providers, layout, staff tabs, sign-in gate
+  features/   auth, orders, pricing, tracking, admin (each: api, queries, components, public index.ts)
+  shared/     domain vocabulary, i18n, ui primitives, lib (supabase, storage, formatting)
+```
+
+Stack: React 19, TypeScript (strict), Vite, Tailwind v4, TanStack Query, React Hook Form + Zod 4, nuqs, Supabase (optional). See `SKILLS_LEDGER.md` for which plugin rules were applied.
+
 ## Tested
 
-Production build, strict TypeScript. In headless Chromium (local mode): axe-core WCAG 2.2 AA scan on every screen including Admin in Arabic and English (0 violations); Lighthouse mobile 100 / 100 / 100 / 100 (LCP 1.5 s, CLS under 0.03); console clean; scripted run of edit price list -> create order -> edit -> advance to picked -> cancel -> reports -> CSV export (14 checks pass, including formula-injection protection); Arabic RTL screenshots reviewed.
+Production build, strict TypeScript. In headless Chromium (local mode, scripted): 30 checks pass, covering corrupt storage, URL state, per-field validation and focus, price change, create/edit/advance/cancel, reports, CSV export (BOM and formula-injection protection), the public customer link, Arabic RTL and dark mode. axe-core WCAG 2.2 AA: 0 violations on every screen in light, dark and RTL. Lighthouse mobile 100 / 100 / 100 / 100 (LCP 1.9 s, CLS 0, TBT 20 ms). Screens reviewed by eye in light, dark and Arabic. Bundle: about 137 KB gzipped JavaScript.
 
 ## Not tested
 
 - Shared mode against a live Supabase project (no access to one here), including `schema-admin.sql`, the role checks and the price table. Run both SQL files on a fresh project and try each admin action once before real use. The code type-checks and follows Supabase's documented API, but run through the steps above and try it once before real use.
 - Real screen readers (NVDA, VoiceOver) and real phones.
+- shadcn/ui (its registry is unreachable from the build sandbox).
 - Arabic copy has not been reviewed by a native speaker.
