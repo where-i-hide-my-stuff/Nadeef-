@@ -14,7 +14,7 @@ const shareHref = (t: Dict, id: string, s: Status) =>
   `https://wa.me/?text=${encodeURIComponent(`${t.app} ${id}: ${t[s]}\n${location.origin}${location.pathname}?track=${id}`)}`;
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>("ar");
+  const [lang, setLang] = useState<Lang>("en");
   const t = T[lang];
   const pub = new URLSearchParams(location.search).get("track"); // public customer link: ?track=CODE
   useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; }, [lang]);

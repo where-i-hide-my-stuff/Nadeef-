@@ -1,6 +1,6 @@
 # Nadeef / نظيف
 
-Laundry and dry-cleaning order tracking. Bilingual: Arabic (RTL, default) and English (LTR).
+Laundry and dry-cleaning order tracking. Bilingual: English (default) and Arabic (RTL), switchable from the header.
 
 **Features:** new order with auto price, edit and cancel order, 4-stage status board, staff login, WhatsApp share of a customer tracking link, simple stats, and an owner-only Admin area (price list, staff roles, reports, CSV export).
 Customers open `?track=ORDER-CODE` on their own phone and see only the order status (no name, phone or notes).
